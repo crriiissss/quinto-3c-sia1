@@ -8,12 +8,11 @@ export default function App() {
     <View style={styles.container}>
       <WebView
         source={{
-          uri: 'http://192.168.1.20:5173'
+          uri: 'http://192.168.100.6:5173'
         }}
         style={styles.webview}
         javaScriptEnabled={true}
         domStorageEnabled={true}
-        sharedCookiesEnabled={true}
         originWhitelist={['http://*', 'https://*']}
       />
     </View>

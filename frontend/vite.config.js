@@ -15,6 +15,14 @@ export default defineConfig({
   plugins: [react()],
   base: '/',
   server: {
+    // Allow your phone to access Vite through your Wi-Fi network
+    host: '0.0.0.0',
+
+    // Keep the same port used by your Expo WebView
+    port: 5173,
+    strictPort: true,
+
+    // Preserve your existing PHP API connection
     proxy: {
       '/api': {
         target: 'http://localhost',
