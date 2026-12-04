@@ -25,9 +25,9 @@ function get_member_suggestions(): array {
         WHERE u.role = 'member'
         GROUP BY u.id, u.full_name
         ORDER BY recent_roles ASC,
-                 (last_role_at IS NOT NULL) ASC,
                  last_role_at ASC,
                  u.full_name ASC
+
     ";
 
     return db()->query($sql)->fetchAll();
