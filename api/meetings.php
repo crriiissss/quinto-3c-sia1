@@ -19,6 +19,19 @@ function meeting_input(): array {
         json_out(['error' => 'meeting_date must use YYYY-MM-DD format.'], 422);
     }
 
+// Prevent meetings from being scheduled in the past
+    $today = new DateTimeImmutable(
+        'now',
+        new DateTimeZone('Asia/Manila')
+);
+
+if ($date < $today->format('Y-m-d')) {
+    json_out([
+        'error' => 'Meeting date cannot be in the past. Please select today or a future date.'
+    ], 422);
+}
+
+
     if (!preg_match('/^\\d{2}:\\d{2}(:\\d{2})?$/', $time)) {
         json_out(['error' => 'start_time must use HH:MM or HH:MM:SS format.'], 422);
     }

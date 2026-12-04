@@ -175,9 +175,19 @@ export default function App() {
     }
   }
 
-  async function saveMeeting(event) {
-    event.preventDefault()
-    try {
+  
+async function saveMeeting(event) {
+  event.preventDefault()
+
+  // Prevent past meeting dates
+  if (!meetingForm.meeting_date || meetingForm.meeting_date < today()) {
+    setError('Past dates are not allowed. Please choose today or a future date.')
+    return
+  }
+
+  setError('')
+
+  try {
       const payload = {
         ...meetingForm,
         meeting_date: meetingForm.meeting_date,
@@ -500,7 +510,7 @@ export default function App() {
 
           {activeTab === 'meetings' && (
             <>
-              {isOfficer && <section className="panel form-panel"><div className="panel-heading"><div><h2>{editingMeeting ? 'Edit meeting' : 'Create a meeting'}</h2><p>{editingMeeting ? 'Update the meeting details below.' : 'Add a new activity to your club calendar.'}</p></div><span className="form-symbol">＋</span></div><form onSubmit={saveMeeting} className="data-form"><div className="form-grid"><div className="field full-field"><label>Meeting title</label><input value={meetingForm.meeting_title} onChange={(e) => setMeetingForm({ ...meetingForm, meeting_title: e.target.value })} placeholder="e.g. Weekly Speech Practice" required maxLength={180} /></div><div className="field"><label>Date</label><input type="date" value={meetingForm.meeting_date} onChange={(e) => setMeetingForm({ ...meetingForm, meeting_date: e.target.value })} required /></div><div className="field"><label>Start time</label><input type="time" value={meetingForm.start_time} onChange={(e) => setMeetingForm({ ...meetingForm, start_time: e.target.value })} required /></div><div className="field full-field"><label>Location</label><input value={meetingForm.location} onChange={(e) => setMeetingForm({ ...meetingForm, location: e.target.value })} placeholder="e.g. Club Room" required maxLength={150} /></div><div className="field full-field"><label>Agenda <span>(optional)</span></label><textarea rows="2" value={meetingForm.agenda} onChange={(e) => setMeetingForm({ ...meetingForm, agenda: e.target.value })} placeholder="What will members discuss or practice?" /></div></div><div className="form-actions"><button type="submit" className="primary-button">{editingMeeting ? 'Save changes' : 'Add meeting'} <span>→</span></button>{editingMeeting && <button type="button" className="secondary-button" onClick={() => { setEditingMeeting(null); setMeetingForm(blankMeeting()) }}>Cancel</button>}</div></form></section>}
+              {isOfficer && <section className="panel form-panel"><div className="panel-heading"><div><h2>{editingMeeting ? 'Edit meeting' : 'Create a meeting'}</h2><p>{editingMeeting ? 'Update the meeting details below.' : 'Add a new activity to your club calendar.'}</p></div><span className="form-symbol">＋</span></div><form onSubmit={saveMeeting} className="data-form"><div className="form-grid"><div className="field full-field"><label>Meeting title</label><input value={meetingForm.meeting_title} onChange={(e) => setMeetingForm({ ...meetingForm, meeting_title: e.target.value })} placeholder="e.g. Weekly Speech Practice" required maxLength={180} /></div><div className="field"><label>Date</label><input type="date"min={today()}value={meetingForm.meeting_date}onChange={(e) => setMeetingForm({...meetingForm,meeting_date: e.target.value})}required/></div><div className="field"><label>Start time</label><input type="time" value={meetingForm.start_time} onChange={(e) => setMeetingForm({ ...meetingForm, start_time: e.target.value })} required /></div><div className="field full-field"><label>Location</label><input value={meetingForm.location} onChange={(e) => setMeetingForm({ ...meetingForm, location: e.target.value })} placeholder="e.g. Club Room" required maxLength={150} /></div><div className="field full-field"><label>Agenda <span>(optional)</span></label><textarea rows="2" value={meetingForm.agenda} onChange={(e) => setMeetingForm({ ...meetingForm, agenda: e.target.value })} placeholder="What will members discuss or practice?" /></div></div><div className="form-actions"><button type="submit" className="primary-button">{editingMeeting ? 'Save changes' : 'Add meeting'} <span>→</span></button>{editingMeeting && <button type="button" className="secondary-button" onClick={() => { setEditingMeeting(null); setMeetingForm(blankMeeting()) }}>Cancel</button>}</div></form></section>}
               <section className="panel"><div className="panel-heading"><div><h2>Club meetings</h2><p>All scheduled speech club activities.</p></div><span className="count-label">{meetings.length} total</span></div>{meetings.length ? <div className="table-wrap"><table><thead><tr><th>Meeting</th><th>Date & time</th><th>Location</th>{isOfficer && <th>Actions</th>}</tr></thead><tbody>{meetings.map((meeting) => <tr key={meeting.id}><td><strong>{meeting.meeting_title}</strong><small>{meeting.agenda || 'No agenda added'}</small></td><td>{formatDate(meeting.meeting_date)}<small>{formatTime(meeting.start_time)}</small></td><td>{meeting.location}</td>{isOfficer && <td><div className="table-actions"><button className="small-button" onClick={() => startEditMeeting(meeting)}>Edit</button><button className="small-button delete-button" onClick={() => deleteMeeting(meeting.id)}>Delete</button></div></td>}</tr>)}</tbody></table></div> : <EmptyState title="No meetings scheduled" note={isOfficer ? 'Use the form above to create the first meeting.' : 'Check again later for the next club activity.'} />}</section>
             </>
           )}
