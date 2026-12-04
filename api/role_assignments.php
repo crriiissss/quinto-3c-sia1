@@ -23,10 +23,34 @@ const ROLE_ASSIGNMENT_SELECT = "
 
 switch ($method) {
     case 'GET':
+        
+        
         if ($action === 'suggestions') {
+            try {
+            // Check officer permissions inside the try block
             require_role('officer');
-            json_out(get_member_suggestions());
+
+            // Retrieve member suggestions
+            $suggestions = get_member_suggestions();
+
+            json_out($suggestions);
+
+        } catch (Throwable $e) {
+            error_log(
+                'Suggestions API Error: ' .
+                $e->getMessage() .
+                ' in ' . $e->getFile() .
+                ':' . $e->getLine()
+            );
+
+            json_out([
+                'error' => 'Suggestions endpoint failed',
+                'diagnostic' => $e->getMessage(),
+                'debug_marker' => 'SUGGESTIONS_DIAGNOSTIC_2'
+            ], 500);
         }
+    }
+
 
         if ($user['role'] === 'officer') {
             json_out(db()->query(
