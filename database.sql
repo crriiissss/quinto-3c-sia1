@@ -80,9 +80,47 @@ INSERT INTO users (id, full_name, email, password_hash, role) VALUES
 INSERT INTO meetings (id, meeting_title, meeting_date, start_time, location, agenda, created_by) VALUES
 (1, 'Weekly Speech Practice', DATE_ADD(CURDATE(), INTERVAL 3 DAY), '14:00:00', 'Club Room', 'Practice prepared speeches and give feedback.', 1),
 (2, 'Impromptu Speaking Workshop', DATE_ADD(CURDATE(), INTERVAL 7 DAY), '15:30:00', 'Computer Laboratory 2', 'Practice short impromptu speeches.', 1);
+INSERT INTO meetings
+  (id, meeting_title, meeting_date, start_time, location, agenda, created_by)
+VALUES
+(3, 'Regular Club Meeting',
+ DATE_ADD(CURDATE(), INTERVAL 1 DAY),
+ '14:00:00', 'Club Room',
+ 'Discuss club updates and activities.', 1),
+
+(4, 'Speech Practice Session',
+ DATE_ADD(CURDATE(), INTERVAL 3 DAY),
+ '14:00:00', 'Club Room',
+ 'Practice prepared speeches.', 1),
+
+(5, 'Table Topics / Impromptu Speaking',
+ DATE_ADD(CURDATE(), INTERVAL 5 DAY),
+ '15:00:00', 'Club Room',
+ 'Practice spontaneous speaking.', 1),
+
+(6, 'Speech Evaluation Meeting',
+ DATE_ADD(CURDATE(), INTERVAL 7 DAY),
+ '14:00:00', 'Club Room',
+ 'Evaluate and provide feedback on speeches.', 1),
+
+(7, 'Public Speaking Workshop',
+ DATE_ADD(CURDATE(), INTERVAL 10 DAY),
+ '14:00:00', 'Computer Laboratory 2',
+ 'Develop public speaking skills.', 1),
+
+(8, 'Officers Planning Meeting',
+ DATE_ADD(CURDATE(), INTERVAL 12 DAY),
+ '14:00:00', 'Club Room',
+ 'Plan upcoming club activities.', 1),
+
+(9, 'Contest Preparation Meeting',
+ DATE_ADD(CURDATE(), INTERVAL 14 DAY),
+ '14:00:00', 'Club Room',
+ 'Prepare members for speaking contests.', 1);
 
 -- PASS test: role assignment 1 is OPEN, so a member can sign up for it.
 -- FAIL test: role assignment 2 is already CONFIRMED, so another sign-up must return HTTP 409.
+
 INSERT INTO role_assignments
   (id, meeting_id, member_id, role_name, status, signed_up_at, assigned_at, confirmed_by)
 VALUES
